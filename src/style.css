@@ -1,0 +1,169 @@
+/*
+ * Light: "eye care". Warm paper tones, no pure white, softer contrast for long use.
+ * The theme is set on <html data-theme="light|dark"> by src/theme.ts.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f3eee4;
+  --surface: #faf6ee;
+  --text: #2e2a25;
+  --muted: #6e675d;
+  --faint: #a29a8d;
+  --line: #e2d9ca;
+  --hover: #ebe4d6;
+  --done-bg: #e2eed9;
+  --done-line: #b6d1a6;
+  --done: #3b7a37;
+  --danger: #b5532a;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(80 60 30 / 6%);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dark: about 10% lighter than pure-black dark themes, easier on the eyes. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #202024;
+  --surface: #2a2a2f;
+  --text: #ececee;
+  --muted: #a6a6ae;
+  --faint: #7c7c85;
+  --line: #3a3a40;
+  --hover: #34343a;
+  --done-bg: #1f3826;
+  --done-line: #30613d;
+  --done: #5fd38a;
+  --danger: #fb923c;
+  --shadow: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+input,
+select,
+textarea {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  outline: none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--line);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--muted);
+  background: var(--surface);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--faint);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.btn.solid {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.btn.danger:hover {
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+/* Round checkbox used everywhere */
+.check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--faint);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.check:hover {
+  border-color: var(--done);
+}
+
+.check.on {
+  background: var(--done);
+  border-color: var(--done);
+}
+
+.check.on::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid var(--surface);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.check.half {
+  border-color: var(--done);
+  background: linear-gradient(90deg, var(--done) 50%, transparent 50%);
+}
+
+.check.sm {
+  width: 18px;
+  height: 18px;
+}

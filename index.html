@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan My Week</title>
+    <meta name="description" content="A minimalist weekly planner and habit tracker. Your data stays on your device." />
+    <meta name="apple-mobile-web-app-title" content="Plan My Week" />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <script>
+      // Apply the saved theme before the first paint, so there is no flash.
+      // Reads storage-persist's stored format ({ value }) directly,
+      // since the library has no synchronous read to use this early.
+      try {
+        var saved = JSON.parse(localStorage.getItem('planner:theme') || 'null');
+        var choice = (saved && saved.value) || 'auto';
+        var dark = choice === 'dark' || (choice === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "plan-my-week",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "vue-tsc -b && vitest run && vite build"
+  },
+  "dependencies": {
+    "@storage-persist/vue": "^2.0.0-next.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/tsconfig": "^0.9.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "description": "A minimalist weekly planner and habit tracker. Data stays on your device.",
+  "license": "MIT",
+  "author": "ienouali"
+}
